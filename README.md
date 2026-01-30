@@ -42,7 +42,21 @@ blog_proj/
 
 ## 📦 Installation & Setup
 
-Clone the repository:
+1.Clone the repository:
 
 ```bash
 git clone https://github.com/aadityabhansali02-eng/blog-project.git
+```
+
+2.Install The Dependencies:
+```bash
+npm install
+```
+3.start the server:
+```bash
+node index.js
+```
+4.Open your browser at:
+```bash
+http://localhost:8000
+```
