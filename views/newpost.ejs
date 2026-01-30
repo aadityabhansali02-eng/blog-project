@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <link rel="stylesheet" href="/styles/newpostlayout.css">
+</head>
+
+<body>
+    <form action="<%= id ? `/editpost/${id}` : '/submitpost' %>" method="post">
+    <h1>Create New Post</h1>
+
+    <input type="text" placeholder="Enter your heading here" name="heading" value="<%=heading%>" required>
+
+    <textarea placeholder=" Enter the description here" name="description" required><%=description%></textarea>
+
+    <input type="text" placeholder="Author Name" name="author" value="<%=author%>" required>
+
+    <button type="submit">Publish Post</button>
+    </form>
+</body>
+
+</html>

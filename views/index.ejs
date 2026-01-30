@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/styles/indexlayout.css">
+</head>
+
+<body>
+    <header>
+        <h1>My Dev Blog</h1>
+        <p>Thoughts on coding, learning, and building</p>
+    </header>
+
+    <button class="create-btn" onclick="window.location.href='/newpost'">
+        Create New Post
+    </button>
+
+    <div class="container">
+        <% if (posts.length> 0) { %>
+            <% posts.forEach(post=> { %>
+                <article class="post">
+                    <h2>
+                        <%= post.heading %>
+                    </h2>
+
+                    <span class="post-time">
+                        <%= post.time %>
+                    </span>
+
+                    <p>
+                        <%= post.description %>
+                    </p>
+
+                    <span class="post-author">
+                        By <%= post.Author %>
+                    </span>
+
+                    <div class="post-actions">
+                        <button class="btn btn-edit" onclick="window.location.href='/editpost/<%= post.id %>'">
+                            EDIT
+                        </button>
+                        <button class="btn btn-delete" onclick="window.location.href='/deletepost/<%= post.id %>'">
+                            DELETE
+                        </button>
+                    </div>
+                </article>
+                <% }) %>
+                    <% } else { %>
+                        <div class="no-posts">No posts yet. Start writing!</div>
+                        <% } %>
+    </div>
+</body>
+
+</html>
